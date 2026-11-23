@@ -108,14 +108,6 @@ const PublicPortal = () => {
             href="/huong-dan-tich-hop-giay-to"
           />
           <ClickableQRCodeCard
-            title="PHẢN ÁNH - KIẾN NGHỊ CỦA NGƯỜI DÂN"
-            description="Phản ánh kịp thời các vấn đề để chính quyền xử lý"
-            icon={MessageSquare}
-            color="#ea580c"
-            qrValue={`${window.location.origin}/phan-anh`}
-            href="/phan-anh"
-          />
-          <ClickableQRCodeCard
             title="THANH TOÁN KHÔNG DÙNG TIỀN MẶT"
             description="Thanh toán hóa đơn, học phí, viện phí, phí dịch vụ công..."
             imageSrc="/images/thanh-toan.png"
@@ -124,7 +116,7 @@ const PublicPortal = () => {
             href="/huong-dan-thanh-toan"
           />
           <ClickableQRCodeCard
-            title="ỨNG DỤNG SMART VĨNH LONG"
+            title="PHẢN ÁNH KIẾN NGHỊ CỦA NGƯỜI DÂN QUA SMART VĨNH LONG"
             description="Cài đặt và sử dụng các tiện ích đô thị thông minh"
             imageSrc="/images/smart.png"
             color="#0284c7"
@@ -181,6 +173,24 @@ const PublicPortal = () => {
           </div>
         </div>
 
+      </div>
+
+      {/* Nhóm mã QR tách riêng ngoài bảng tổng */}
+      <div className={styles.separateQrSection}>
+        <h3>Mã QR Phản Ánh - Kiến Nghị (Tách Riêng)</h3>
+        <p>
+          Kênh phản ánh, kiến nghị trực tiếp của người dân được tách riêng bên ngoài bảng tổng hợp để sử dụng ở giai đoạn sau.
+        </p>
+        <div className={styles.separateQrCardWrap}>
+          <ClickableQRCodeCard
+            title="PHẢN ÁNH - KIẾN NGHỊ CỦA NGƯỜI DÂN"
+            description="Phản ánh kịp thời các vấn đề để chính quyền xử lý"
+            icon={MessageSquare}
+            color="#ea580c"
+            qrValue={`${window.location.origin}/phan-anh`}
+            href="/phan-anh"
+          />
+        </div>
       </div>
     </div>
   );

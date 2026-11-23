@@ -81,13 +81,6 @@ const QRCodePage = () => {
             qrValue={`${window.location.origin}/huong-dan-tich-hop-giay-to`}
           />
           <QRCodeCard 
-            title="PHẢN ÁNH - KIẾN NGHỊ CỦA NGƯỜI DÂN" 
-            description="Phản ánh kịp thời các vấn đề để chính quyền xử lý"
-            icon={MessageSquare}
-            color="#ea580c"
-            qrValue={`${window.location.origin}/phan-anh`}
-          />
-          <QRCodeCard 
             title="THANH TOÁN KHÔNG DÙNG TIỀN MẶT" 
             description="Thanh toán hóa đơn, học phí, viện phí, phí dịch vụ công..."
             imageSrc="/images/thanh-toan.png"
@@ -95,7 +88,7 @@ const QRCodePage = () => {
             qrValue={`${window.location.origin}/huong-dan-thanh-toan`}
           />
           <QRCodeCard 
-            title="ỨNG DỤNG SMART VĨNH LONG" 
+            title="PHẢN ÁNH KIẾN NGHỊ CỦA NGƯỜI DÂN QUA SMART VĨNH LONG" 
             description="Cài đặt và sử dụng các tiện ích đô thị thông minh"
             imageSrc="/images/smart.png"
             color="#0284c7"
@@ -150,13 +143,30 @@ const QRCodePage = () => {
 
       </div>
 
+      {/* Nhóm mã QR tách riêng ngoài bảng tổng */}
+      <div className={styles.masterQrSection} style={{ borderColor: '#fb923c', marginBottom: 0 }}>
+        <h3 style={{ color: '#c2410c' }}>Mã QR Phản Ánh - Kiến Nghị (Tách Riêng)</h3>
+        <p>
+          Kênh phản ánh, kiến nghị trực tiếp của người dân được tách riêng bên ngoài bảng tổng hợp (dự phòng để triển khai ở giai đoạn sau khi có kinh phí).
+        </p>
+        <div className={styles.singleQrCardWrap}>
+          <QRCodeCard 
+            title="PHẢN ÁNH - KIẾN NGHỊ CỦA NGƯỜI DÂN" 
+            description="Phản ánh kịp thời các vấn đề để chính quyền xử lý"
+            icon={MessageSquare}
+            color="#ea580c"
+            qrValue={`${window.location.origin}/phan-anh`}
+          />
+        </div>
+      </div>
+
       {/* Master QR Code */}
       <div className={styles.masterQrSection}>
         <h3>Mã QR Tổng Hợp (Mô Hình Ấp Thông Minh)</h3>
         <p>
           Sử dụng mã QR này để chia sẻ chung cho người dân. Khi quét mã, người dân sẽ được truy cập vào giao diện tổng hợp bao gồm tất cả các tiện ích bên trên mà không cần cài đặt nhiều ứng dụng.
         </p>
-        <div style={{ maxWidth: '280px', width: '100%' }}>
+        <div className={styles.singleQrCardWrap}>
           <QRCodeCard 
             title="MÔ HÌNH ẤP THÔNG MINH" 
             description="Quét mã này để truy cập tất cả tiện ích của Ấp Thông Minh"
