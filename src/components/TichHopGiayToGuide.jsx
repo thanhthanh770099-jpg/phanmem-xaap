@@ -43,7 +43,7 @@ const TichHopGiayToGuide = () => {
             textTransform: 'uppercase',
             lineHeight: 1.4
           }}>
-            Hướng dẫn tích hợp 13 loại giấy tờ trên VNeID
+            Hướng dẫn tích hợp các loại giấy tờ trên VNeID
           </h2>
           <p style={{ margin: '10px 0 0', color: '#475569', fontSize: '15px', lineHeight: 1.6 }}>
             Hướng dẫn từng bước tích hợp giấy tờ cá nhân lên ứng dụng VNeID, dễ làm, làm được ngay.

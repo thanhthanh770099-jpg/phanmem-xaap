@@ -100,7 +100,7 @@ const PublicPortal = () => {
             href="/huong-dan-chung-thuc-ban-sao"
           />
           <ClickableQRCodeCard
-            title="HƯỚNG DẪN TÍCH HỢP 13 LOẠI GIẤY TỜ TRÊN VNeID"
+            title="HƯỚNG DẪN TÍCH HỢP CÁC LOẠI GIẤY TỜ TRÊN VNeID"
             description="Hướng dẫn từng bước tích hợp giấy tờ cá nhân lên ứng dụng VNeID, dễ làm, làm được ngay."
             imageSrc="/images/vneid.png"
             color="#16a34a"
