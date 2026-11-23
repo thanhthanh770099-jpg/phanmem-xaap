@@ -133,6 +133,32 @@
   box-sizing: border-box;
 }
 
+.printActions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.openPrintBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5 0%, #1e3a8a 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.openPrintBtn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
 .qrCard:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.1);

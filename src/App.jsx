@@ -18,6 +18,7 @@ import SmartVinhLongGuide from './components/SmartVinhLongGuide';
 import TraCuuBHYTGuide from './components/TraCuuBHYTGuide';
 import ChungThucGuide from './components/ChungThucGuide';
 import TichHopGiayToGuide from './components/TichHopGiayToGuide';
+import { MasterQRPrintPage } from './components/MasterQRPoster';
 import HamletReports from './components/HamletReports';
 import { API_BASE } from './api';
 
@@ -100,6 +101,10 @@ function App() {
 
   if (window.location.pathname === '/huong-dan-tich-hop-giay-to') {
     return <TichHopGiayToGuide />;
+  }
+
+  if (window.location.pathname === '/in-ma-qr-tong-hop') {
+    return <MasterQRPrintPage />;
   }
 
   if (!user) {

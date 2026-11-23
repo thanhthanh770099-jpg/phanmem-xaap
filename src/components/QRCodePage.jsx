@@ -3,9 +3,10 @@ import styles from './QRCodePage.module.css';
 import { 
   Landmark, ShieldCheck, MessageSquare, 
   CreditCard, Smartphone, Users, 
-  Shield, QrCode, Star, Heart, Users as UsersIcon, Shield as ShieldIcon, Activity, Phone
+  Shield, Star, Heart, Users as UsersIcon, Shield as ShieldIcon, Activity, Phone, Printer
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
+import MasterQRPoster from './MasterQRPoster';
 
 const QRCodeCard = ({ title, description, icon: Icon, imageSrc, color, qrValue, phoneInfo }) => (
   <div className={styles.qrCard} style={{ borderColor: color }}>
@@ -164,17 +165,19 @@ const QRCodePage = () => {
       <div className={styles.masterQrSection}>
         <h3>Mã QR Tổng Hợp (Mô Hình Ấp Thông Minh)</h3>
         <p>
-          Sử dụng mã QR này để chia sẻ chung cho người dân. Khi quét mã, người dân sẽ được truy cập vào giao diện tổng hợp bao gồm tất cả các tiện ích bên trên mà không cần cài đặt nhiều ứng dụng.
+          Sử dụng mã QR này để in ra đóng khung treo tại nhà văn hóa ấp hoặc điểm công cộng. Khi quét mã, người dân sẽ truy cập ngay vào tất cả tiện ích bên trên.
         </p>
-        <div className={styles.singleQrCardWrap}>
-          <QRCodeCard 
-            title="MÔ HÌNH ẤP THÔNG MINH" 
-            description="Quét mã này để truy cập tất cả tiện ích của Ấp Thông Minh"
-            icon={QrCode}
-            color="#4f46e5"
-            qrValue={`${window.location.origin}/cong-dan`}
-          />
+        <div className={styles.printActions}>
+          <a
+            href="/in-ma-qr-tong-hop"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.openPrintBtn}
+          >
+            <Printer size={18} /> Mở Trang In Đóng Khung (Khổ A4)
+          </a>
         </div>
+        <MasterQRPoster />
       </div>
     </div>
   );
