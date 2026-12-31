@@ -10,7 +10,8 @@ const UTILITIES = [
   'Smart Vĩnh Long',
   'Thông tin Bí thư & Trưởng ấp',
   'An ninh trật tự',
-  'Tra cứu BHYT'
+  'Tra cứu BHYT',
+  'Viettel Tammi'
 ];
 
 export const MasterQRPoster = ({ qrUrl }) => {

@@ -152,6 +152,15 @@ const PublicPortal = () => {
             qrValue={`${window.location.origin}/huong-dan-tra-cuu-bhyt`}
             href="/huong-dan-tra-cuu-bhyt"
           />
+          <ClickableQRCodeCard
+            title="VIETTEL TAMMI - UBND XÃ CHÂU THÀNH"
+            description="Kênh thông tin, tương tác trực tuyến với UBND xã Châu Thành trên Tammi"
+            imageSrc="/images/tammi.png"
+            color="#e11d48"
+            qrValue="https://tammi.vn/oa-wall-info?oaId=260820153296"
+            href="https://tammi.vn/oa-wall-info?oaId=260820153296"
+            isExternal={true}
+          />
         </div>
 
         {/* Footer Section */}
