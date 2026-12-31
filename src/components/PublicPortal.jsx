@@ -7,6 +7,9 @@ import {
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 
+// Tạm ẩn thẻ QR Phản ánh - Kiến nghị (bật thành true khi triển khai giai đoạn sau)
+const SHOW_FEEDBACK_QR = false;
+
 const ClickableQRCodeCard = ({ title, description, icon: Icon, imageSrc, color, qrValue, href, isExternal, phoneInfo }) => {
   const handleCardClick = () => {
     if (isExternal) {
@@ -185,22 +188,24 @@ const PublicPortal = () => {
       </div>
 
       {/* Nhóm mã QR tách riêng ngoài bảng tổng */}
-      <div className={styles.separateQrSection}>
-        <h3>Mã QR Phản Ánh - Kiến Nghị (Tách Riêng)</h3>
-        <p>
-          Kênh phản ánh, kiến nghị trực tiếp của người dân được tách riêng bên ngoài bảng tổng hợp để sử dụng ở giai đoạn sau.
-        </p>
-        <div className={styles.separateQrCardWrap}>
-          <ClickableQRCodeCard
-            title="PHẢN ÁNH - KIẾN NGHỊ CỦA NGƯỜI DÂN"
-            description="Phản ánh kịp thời các vấn đề để chính quyền xử lý"
-            icon={MessageSquare}
-            color="#ea580c"
-            qrValue={`${window.location.origin}/phan-anh`}
-            href="/phan-anh"
-          />
+      {SHOW_FEEDBACK_QR && (
+        <div className={styles.separateQrSection}>
+          <h3>Mã QR Phản Ánh - Kiến Nghị (Tách Riêng)</h3>
+          <p>
+            Kênh phản ánh, kiến nghị trực tiếp của người dân được tách riêng bên ngoài bảng tổng hợp để sử dụng ở giai đoạn sau.
+          </p>
+          <div className={styles.separateQrCardWrap}>
+            <ClickableQRCodeCard
+              title="PHẢN ÁNH - KIẾN NGHỊ CỦA NGƯỜI DÂN"
+              description="Phản ánh kịp thời các vấn đề để chính quyền xử lý"
+              icon={MessageSquare}
+              color="#ea580c"
+              qrValue={`${window.location.origin}/phan-anh`}
+              href="/phan-anh"
+            />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

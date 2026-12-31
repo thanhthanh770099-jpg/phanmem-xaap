@@ -8,6 +8,9 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import MasterQRPoster from './MasterQRPoster';
 
+// Tạm ẩn thẻ QR Phản ánh - Kiến nghị (bật thành true khi triển khai giai đoạn sau)
+const SHOW_FEEDBACK_QR = false;
+
 const QRCodeCard = ({ title, description, icon: Icon, imageSrc, color, qrValue, phoneInfo }) => (
   <div className={styles.qrCard} style={{ borderColor: color }}>
     {imageSrc ? (
@@ -152,21 +155,23 @@ const QRCodePage = () => {
       </div>
 
       {/* Nhóm mã QR tách riêng ngoài bảng tổng */}
-      <div className={styles.masterQrSection} style={{ borderColor: '#fb923c', marginBottom: 0 }}>
-        <h3 style={{ color: '#c2410c' }}>Mã QR Phản Ánh - Kiến Nghị (Tách Riêng)</h3>
-        <p>
-          Kênh phản ánh, kiến nghị trực tiếp của người dân được tách riêng bên ngoài bảng tổng hợp (dự phòng để triển khai ở giai đoạn sau khi có kinh phí).
-        </p>
-        <div className={styles.singleQrCardWrap}>
-          <QRCodeCard 
-            title="PHẢN ÁNH - KIẾN NGHỊ CỦA NGƯỜI DÂN" 
-            description="Phản ánh kịp thời các vấn đề để chính quyền xử lý"
-            icon={MessageSquare}
-            color="#ea580c"
-            qrValue={`${window.location.origin}/phan-anh`}
-          />
+      {SHOW_FEEDBACK_QR && (
+        <div className={styles.masterQrSection} style={{ borderColor: '#fb923c', marginBottom: 0 }}>
+          <h3 style={{ color: '#c2410c' }}>Mã QR Phản Ánh - Kiến Nghị (Tách Riêng)</h3>
+          <p>
+            Kênh phản ánh, kiến nghị trực tiếp của người dân được tách riêng bên ngoài bảng tổng hợp (dự phòng để triển khai ở giai đoạn sau khi có kinh phí).
+          </p>
+          <div className={styles.singleQrCardWrap}>
+            <QRCodeCard 
+              title="PHẢN ÁNH - KIẾN NGHỊ CỦA NGƯỜI DÂN" 
+              description="Phản ánh kịp thời các vấn đề để chính quyền xử lý"
+              icon={MessageSquare}
+              color="#ea580c"
+              qrValue={`${window.location.origin}/phan-anh`}
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Master QR Code */}
       <div className={styles.masterQrSection}>
